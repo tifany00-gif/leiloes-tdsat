@@ -77,9 +77,26 @@ public class ProdutosDAO {
         }
         return listagem;
     }
-    
-    
-    
-        
-}
 
+    public boolean venderProduto(int id){
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+            return prep.executeUpdate() > 0;
+        } catch (SQLException erro) {
+            return false;
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                conn.close();
+            } catch (SQLException erro) {
+            }
+        }
+    }
+    
+}
